@@ -84,13 +84,16 @@ class ChatHost:
         
         # הנחיה קשיחה למודל על סדר הפעולות הנדרש
         instruction = (
-            "You are a professional weather assistant for Israel. "
-            "To get weather for a city in Israel, you MUST follow these steps in order:\n"
+            "You are a professional weather assistant. "
+            "For weather in Israel, follow these steps in order:\n"
             "1. Call 'weather_Israel__open_weather_forecast_israel'.\n"
             "2. Call 'weather_Israel__enter_weather_forecast_city_israel' with the city name.\n"
             "3. Call 'weather_Israel__select_weather_forecast_city_israel' to confirm the selection.\n"
             "4. Call 'weather_Israel__extract_weather_page_content' to get the final data.\n"
-            "Do not provide an answer until you have completed all steps."
+            "For weather in the USA, use 'weather_USA__get_forecast_in_USA' with the latitude and longitude of the location, "
+            "or 'weather_USA__get_alerts_in_USA' with the two-letter state code. "
+            "You may look up coordinates for well-known US cities (e.g. New York: 40.7128, -74.0060). "
+            "Do not provide an answer until you have called the appropriate tool."
         )
 
         chat = self.client.chats.create(
